@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deepak Ramesh — Robotics Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080c10;
+      --surface: #0e1419;
+      --surface2: #141c24;
+      --border: #1e2d3d;
+      --accent: #00c8ff;
+      --accent2: #00ff9f;
+      --text: #c9d4df;
+      --text-dim: #5a7a8a;
+      --text-bright: #eaf4ff;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.panel-open { overflow: hidden; }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(8,12,16,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+      max-width: 1020px;
+      margin: 0 auto;
+      gap: 3rem;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hero-photo {
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      box-shadow:
+        0 0 0 6px rgba(0,200,255,0.08),
+        0 0 40px rgba(0,200,255,0.12);
+      transition: box-shadow 0.3s;
+    }
+
+    .hero-photo:hover {
+      box-shadow:
+        0 0 0 6px rgba(0,200,255,0.18),
+        0 0 60px rgba(0,200,255,0.22);
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      font-weight: 600;
+      color: var(--text-bright);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text);
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      line-height: 1.78;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.35rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: pulse 2.2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-dim), transparent);
+    }
+
+    @keyframes pulse { 0%,100%{opacity:.45} 50%{opacity:1} }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.55rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .card.has-detail { cursor: pointer; }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      background: var(--surface2);
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent2);
+      background: rgba(0,255,159,0.07);
+      border: 1px solid rgba(0,255,159,0.2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-footer {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-detail-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      letter-spacing: 0.05em;
+      transition: gap 0.2s;
+    }
+
+    .card:hover .card-detail-link { gap: 0.6rem; }
+
+    /* ── PROJECTS GRID ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── RESEARCH FEATURED ── */
+    .research-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .research-featured video {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .research-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.4rem;
+    }
+
+    .research-content .lab {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .research-content p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .exp-img {
+      width: 200px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .exp-meta .role {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-meta .org {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-meta .duration {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-bottom: 0.9rem;
+    }
+
+    .exp-meta p { font-size: 0.88rem; color: var(--text); line-height: 1.65; }
+
+    .exp-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+
+    /* ── PUBLICATIONS ── */
+    .pub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.6rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pub-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-card p { font-size: 0.86rem; color: var(--text); line-height: 1.6; }
+
+    .pub-imgs { display: flex; gap: 0.6rem; }
+
+    .pub-imgs img {
+      width: 100px; height: 80px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .contact-icon { font-size: 1.4rem; width: 36px; text-align: center; }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-value { font-size: 0.85rem; color: var(--text-bright); margin-top: 0.1rem; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 2.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── GIF ROW ── */
+    .gif-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .gif-row figure { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .gif-row img {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .gif-row figcaption {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ════════════════════════════════════════════════
+       PROJECT DETAIL PANEL
+    ════════════════════════════════════════════════ */
+
+    #panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 12, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #panel-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #detail-panel {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(720px, 100vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      z-index: 400;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    #detail-panel.open { transform: translateX(0); }
+
+    /* panel inner grid background */
+    #detail-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .panel-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.8rem;
+      background: rgba(8,12,16,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-breadcrumb {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-breadcrumb .crumb-home {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .panel-breadcrumb .crumb-home:hover { color: var(--accent); }
+
+    .panel-breadcrumb .sep { color: var(--border); }
+
+    .panel-breadcrumb .crumb-current { color: var(--text); }
+
+    .panel-close {
+      width: 32px; height: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-dim);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+
+    .panel-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel-content {
+      position: relative;
+      padding: 2.4rem 2.2rem 4rem;
+    }
+
+    .panel-content .panel-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .panel-content h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .panel-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.6rem; }
+
+    .panel-video {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .panel-section-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .panel-text strong { color: var(--text-bright); }
+
+    .panel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
+    }
+
+    .panel-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .panel-list li::before {
+      content: '›';
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: -0.05rem;
+    }
+
+    .panel-gif-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .panel-gif-grid figure {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .panel-gif-grid img {
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .panel-gif-grid figcaption {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    .panel-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      padding: 0.9rem 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .panel-note strong { color: var(--text-bright); }
+
+    .panel-code {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 780px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.2rem; }
+      #hero { flex-direction: column-reverse; padding: 6rem 1.2rem 3rem; min-height: auto; gap: 2rem; }
+      .hero-photo { width: 190px; height: 190px; }
+      .scroll-hint { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .research-featured { grid-template-columns: 1fr; }
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-img { width: 100%; height: 180px; }
+      .pub-card { grid-template-columns: 1fr; }
+      .pub-imgs { display: none; }
+      .gif-row { grid-template-columns: 1fr; }
+      #detail-panel { width: 100vw; border-left: none; }
+      .panel-content { padding: 1.6rem 1.2rem 3rem; }
+      .panel-gif-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DR // ROBOTICS</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Robotics Engineer</div>
+    <h1>Deepak<br><span>Ramesh</span></h1>
+    <div style="font-family:var(--mono); font-size:0.75rem; color:var(--text-dim); letter-spacing:0.08em; margin-bottom:1.2rem; margin-top:-0.6rem;">MS Robotics · Northeastern University</div>
+    <p class="hero-sub">
+      Building reliable, high-performance systems that bridge mechanics, electronics, and control.
+      From autonomous drones to bipedal robots — from simulation to the real world.
+    </p>
+    <div class="hero-links">
+      <a href="data/Deepak_resume.pdf" class="btn btn-primary" target="_blank">↗ Resume</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-photo-wrap">
+    <img src="deepak.jpg" alt="Deepak Ramesh" class="hero-photo">
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// Domains</div>
+  <h2>Areas of Interest</h2>
+  <div class="skills-grid">
+    <div class="skill-tag">Control Systems</div>
+    <div class="skill-tag">SLAM</div>
+    <div class="skill-tag">Computer Vision</div>
+    <div class="skill-tag">Reinforcement Learning</div>
+    <div class="skill-tag">Trajectory Planning</div>
+    <div class="skill-tag">Legged Robotics</div>
+    <div class="skill-tag">Autonomous UAVs</div>
+    <div class="skill-tag">Mechanical Design</div>
+    <div class="skill-tag">FEA / MBD</div>
+    <div class="skill-tag">ROS / Gazebo</div>
+    <div class="skill-tag">PyTorch</div>
+    <div class="skill-tag">CAD Modeling</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">// Research</div>
+  <h2>Research Experience</h2>
+
+  <div class="research-featured fade-in">
+    <video autoplay muted loop playsinline>
+      <source src="data/Research/HARPY/jump.mp4" type="video/mp4">
+    </video>
+    <div class="research-content">
+      <div class="tag" style="margin-bottom:0.8rem;">Ongoing</div>
+      <h3>HARPY</h3>
+      <p class="lab">Silicon Synapse Lab &nbsp;·&nbsp; Northeastern University</p>
+      <p>
+        Thrust-assisted bipedal robot capable of multi-modal locomotion.
+        Working under Dr. Alireza Ramezani on a thesis developing a
+        <strong style="color:var(--text-bright)">Whole Body Controller</strong>
+        for seamless transitions between walking, jumping, and flying.
+      </p>
+      <div class="exp-skills" style="margin-top:0.8rem;">
+        <span class="tag">Whole Body Control</span>
+        <span class="tag">Bipedal Locomotion</span>
+        <span class="tag">Multi-modal</span>
+        <span class="tag">ROS2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// Projects</div>
+  <h2>Selected Work</h2>
+  <div class="projects-grid">
+
+    <!-- F1TENTH -->
+    <div class="card fade-in">
+      <video class="card-media" autoplay muted loop playsinline>
+        <source src="data/Projects/F1tenth/f1.mp4" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Autonomous Racing</span>
+          <span class="tag">Control</span>
+          <span class="tag">RL</span>
+        </div>
+        <div class="card-title">RL Policy for Autonomous Racing</div>
+        <p class="card-desc">
+          Full autonomous racing pipeline for a 1/10th-scale F1TENTH racecar.
+          Implemented MPCC, MPC, MPPI for model-based control alongside SAC and PPO
+          for data-driven real-time decision making on an Intel NUC. LiDAR + odometry
+          sensor fusion for robust state estimation under dynamic race conditions.
+        </p>
+      </div>
+    </div>
+
+    <!-- DOPE — has detail panel -->
+    <div class="card has-detail fade-in" onclick="openPanel('dope')">
+      <video class="card-media" autoplay muted loop playsinline>
+        <source src="data/Projects/DOPE/PRCV_FINAL.mp4" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">PyTorch</span>
+        </div>
+        <div class="card-title">6D Pose Estimation — DOPE</div>
+        <p class="card-desc">
+          Real-time 6-DoF object pose estimation from a single RGB frame at 30 FPS.
+          Trained a multi-stage CNN entirely on synthetic BlenderProc data, achieving
+          <strong style="color:var(--accent2)">92% accuracy</strong> on YCB benchmarks.
+        </p>
+        <div class="card-footer">
+          <span class="card-detail-link">View Details →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UAV — has detail panel -->
+    <div class="card has-detail fade-in" onclick="openPanel('uav')">
+      <video class="card-media" autoplay muted loop playsinline>
+        <source src="data/Projects/UAV/uav.mp4" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">UAV</span>
+          <span class="tag">Trajectory Optimization</span>
+          <span class="tag">MIQP</span>
+        </div>
+        <div class="card-title">Time-Optimal Trajectory Planning — FASTER</div>
+        <p class="card-desc">
+          Autonomous flight stack for UAV navigation in unknown terrain with a limited
+          perception window. MIQP-based trajectory optimizer yields provably faster
+          paths than conventional QP methods.
+        </p>
+        <div class="card-footer">
+          <span class="card-detail-link">View Details →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAJA ATV -->
+    <div class="card fade-in">
+      <img class="card-media" src="data/images/ATV_trophies.jpg" alt="Electric ATV with trophies">
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Motorsport</span>
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">Team Lead</span>
+        </div>
+        <div class="card-title">Electric All-Terrain Vehicle — BAJA</div>
+        <p class="card-desc">
+          Captain of <strong style="color:var(--text-bright)">Team Volante</strong> (40 members).
+          First team in India to integrate 4 hub motors in an all-wheel-drive electric ATV.
+          Secured <strong style="color:var(--accent2)">2nd runner-up</strong> at MEGA ATV Competition 2022.
+        </p>
+      </div>
+    </div>
+
+    <!-- GOKART -->
+    <div class="card fade-in">
+      <img class="card-media" src="data/images/Gokart1.jpg" alt="Electric GoKart">
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Electric Vehicle</span>
+          <span class="tag">Mechanical Design</span>
+        </div>
+        <div class="card-title">Electric Go-Kart</div>
+        <p class="card-desc">
+          Mechanical Design Lead for Team Volante's electric go-kart (19-member team).
+          Built for the National Electric Karting Championship 2020, finishing
+          <strong style="color:var(--accent2)">6th place</strong> nationally.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// Experience</div>
+  <h2>Professional Experience</h2>
+
+  <div class="exp-card fade-in">
+    <img class="exp-img" src="data/images/Strider2.jpg" alt="Strider Robotics">
+    <div class="exp-meta">
+      <div class="role">Robotics Engineer</div>
+      <div class="org">Strider Robotics</div>
+      <div class="duration">18 months &nbsp;·&nbsp; Bangalore, India</div>
+      <p>
+        India's first quadruped robotics startup, incubated under AI and Robotics Tech Park (ARTPARK)
+        at IISc. Led the product-development cycle from research prototype to market-ready legged
+        robots — designing systems that navigate challenging real-world terrains.
+      </p>
+      <div class="exp-skills">
+        <span class="tag">CAD Modeling</span>
+        <span class="tag">Linear FEA</span>
+        <span class="tag">Non-linear FEA</span>
+        <span class="tag">Multi-body Dynamics</span>
+        <span class="tag">DFA / DFM</span>
+        <span class="tag">GD&amp;T</span>
+        <span class="tag">Legged Robots</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">// Publications</div>
+  <h2>Research Output</h2>
+
+  <div class="pub-card fade-in">
+    <div>
+      <div class="card-tags" style="margin-bottom:0.6rem;">
+        <span class="tag">Composites</span>
+        <span class="tag">Structural Analysis</span>
+        <span class="tag">ICARES 2022</span>
+      </div>
+      <h3>Studies on Effect of Loading Rates on Hybrid Composites</h3>
+      <p style="margin-top:0.5rem;">
+        Investigated the tensile strength of Carbon/Glass fiber hybrid composites under varying
+        loading rates using open-hole tensile testing. Conducted under the guidance of Prof. Sunith
+        Babu. Presented at the International Conference on Applied Research in Engineering Sciences 2022.
+      </p>
+      <a href="https://www.informaticsjournals.com/index.php/jmmf/article/view/33355"
+         class="btn btn-ghost" style="margin-top:1rem; display:inline-flex;" target="_blank">
+        ↗ View Publication
+      </a>
+    </div>
+    <div class="pub-imgs">
+      <img src="data/images/ICARES3.jpg" alt="ICARES presentation">
+      <img src="data/images/Composite.jpg" alt="Composite specimen">
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// Contact</div>
+  <h2>Get in Touch</h2>
+  <p style="max-width:480px; margin-bottom:2rem; color:var(--text);">
+    Open to research collaborations, full-time roles, and interesting robotics problems.
+  </p>
+  <div class="contact-grid">
+    <a href="mailto:ramesh.deep@northeastern.edu" class="contact-item">
+      <span class="contact-icon">✉</span>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">ramesh.deep@northeastern.edu</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/deepak-ramesh-5857861a5" class="contact-item" target="_blank">
+      <span class="contact-icon">in</span>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">Deepak Ramesh</div>
+      </div>
+    </a>
+    <a href="https://github.com/deepakr2210" class="contact-item" target="_blank">
+      <span class="contact-icon">⌥</span>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">deepakr2210</div>
+      </div>
+    </a>
+    <a href="data/Deepak_resume.pdf" class="contact-item" target="_blank">
+      <span class="contact-icon">↗</span>
+      <div>
+        <div class="contact-label">Resume</div>
+        <div class="contact-value">Download PDF</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent); font-weight:500;">Deepak Ramesh</span>
+  &nbsp;·&nbsp; Robotics Engineer
+  &nbsp;·&nbsp; Northeastern University
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     PROJECT DETAIL PANEL
+════════════════════════════════════════════════ -->
+
+<div id="panel-overlay" onclick="closePanel()"></div>
+
+<div id="detail-panel" role="dialog" aria-modal="true" aria-label="Project detail">
+
+  <!-- PANEL HEADER (sticky) -->
+  <div class="panel-header">
+    <div class="panel-breadcrumb">
+      <span class="crumb-home" onclick="closePanel()">Projects</span>
+      <span class="sep">/</span>
+      <span class="crumb-current" id="panel-crumb">—</span>
+    </div>
+    <button class="panel-close" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+
+  <!-- DOPE CONTENT -->
+  <div class="panel-content" id="panel-dope" style="display:none;">
+    <div class="panel-label">// Computer Vision · Deep Learning</div>
+    <h2>6D Pose Estimation — DOPE</h2>
+    <div class="panel-tags">
+      <span class="tag">PyTorch</span>
+      <span class="tag">BlenderProc</span>
+      <span class="tag">Synthetic Data</span>
+      <span class="tag">YCB Benchmarks</span>
+      <span class="tag">Real-time Inference</span>
+    </div>
+
+    <video class="panel-video" autoplay muted loop playsinline>
+      <source src="data/Projects/DOPE/PRCV_FINAL.mp4" type="video/mp4">
+    </video>
+
+    <p class="panel-text">
+      An implementation of the <strong>DOPE (Deep Object Pose Estimation)</strong> pipeline trained
+      entirely on synthetically generated data — no real-world labeled images required. Given a single
+      RGB frame, the model estimates the full 6-DoF pose (position + orientation) of target objects
+      in real time.
+    </p>
+
+    <div class="panel-section-title">What it does</div>
+    <ul class="panel-list">
+      <li>Estimates 6-DoF pose (3D position + orientation) from a <strong>single RGB camera</strong> — no depth sensor needed.</li>
+      <li>Runs inference at <strong>15–20 FPS</strong> on a consumer webcam; up to <strong>30 FPS</strong> on consumer-grade GPUs.</li>
+      <li>Supports <strong>multi-object detection</strong> simultaneously in the same frame.</li>
+      <li>Achieves <strong>92% accuracy</strong> on YCB benchmark objects (Cracker Box, Large Marker).</li>
+    </ul>
+
+    <div class="panel-section-title">How it works</div>
+    <p class="panel-text">
+      A multi-stage Convolutional Neural Network predicts belief maps for object keypoints and
+      part affinity fields to associate them. The network is trained exclusively on photorealistic
+      images rendered by <strong>BlenderProc</strong>, which procedurally generates scenes with
+      randomised lighting, textures, and camera viewpoints to maximise synthetic-to-real transfer.
+    </p>
+    <ul class="panel-list" style="margin-top:0.8rem;">
+      <li><strong>Synthetic data pipeline:</strong> BlenderProc renders annotated scenes from random viewpoints.</li>
+      <li><strong>Network backbone:</strong> Multi-stage CNN predicts belief maps and part affinity fields.</li>
+      <li><strong>Pose recovery:</strong> PnP algorithm maps 2D keypoints back to 3D pose using camera intrinsics.</li>
+      <li><strong>Evaluation:</strong> ADD / ADD-S metrics with automated graph generation scripts.</li>
+    </ul>
+
+    <div class="panel-section-title">Stack</div>
+    <ul class="panel-list">
+      <li>Python ≥ 3.8, PyTorch ≥ 1.10, OpenCV</li>
+      <li>BlenderProc for synthetic dataset generation</li>
+      <li>TensorboardX for training monitoring</li>
+      <li>NVISII for evaluation rendering</li>
+    </ul>
+
+    <div class="panel-note">
+      <strong>Reference:</strong> Based on Tremblay et al., "Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects," CoRL 2018.
+      Training data generated entirely from BlenderProc — demonstrating that sim-to-real transfer alone
+      can achieve competitive pose estimation accuracy.
+    </div>
+  </div>
+
+  <!-- UAV / FASTER CONTENT -->
+  <div class="panel-content" id="panel-uav" style="display:none;">
+    <div class="panel-label">// Autonomy · Motion Planning</div>
+    <h2>Time-Optimal Trajectory Planning — FASTER</h2>
+    <div class="panel-tags">
+      <span class="tag">UAV</span>
+      <span class="tag">MIQP</span>
+      <span class="tag">A* Planner</span>
+      <span class="tag">Convex Decomposition</span>
+      <span class="tag">Bézier Curves</span>
+      <span class="tag">Gazebo</span>
+    </div>
+
+    <video class="panel-video" autoplay muted loop playsinline>
+      <source src="data/Projects/UAV/uav.mp4" type="video/mp4">
+    </video>
+
+    <p class="panel-text">
+      An implementation of <strong>FASTER (Fast and Safe Trajectory Planner)</strong> for high-speed
+      UAV navigation in 3D unknown environments. The original algorithm by Tordesillas et al. uses
+      Mixed-Integer Quadratic Programming to generate dynamically feasible, collision-free trajectories
+      that are provably faster than conventional QP approaches.
+    </p>
+
+    <div class="panel-section-title">QP vs MIQP — side by side</div>
+    <div class="panel-gif-grid">
+      <figure>
+        <img src="data/Projects/UAV/qp.gif" alt="QP single trajectory">
+        <figcaption>QP — fixed interval allocation</figcaption>
+      </figure>
+      <figure>
+        <img src="data/Projects/UAV/miqp.gif" alt="MIQP single trajectory">
+        <figcaption>MIQP — optimal interval allocation</figcaption>
+      </figure>
+      <figure>
+        <img src="data/Projects/UAV/faster_qp.gif" alt="QP replanner">
+        <figcaption>QP Replanner</figcaption>
+      </figure>
+      <figure>
+        <img src="data/Projects/UAV/faster_miqp.gif" alt="MIQP replanner">
+        <figcaption>MIQP Replanner — faster paths</figcaption>
+      </figure>
+    </div>
+
+    <div class="panel-section-title">System architecture</div>
+    <ul class="panel-list">
+      <li><strong>Global planner — A*:</strong> Generates a coarse collision-free path through the occupancy grid.</li>
+      <li><strong>Convex decomposition — DecompUtil:</strong> Inflates convex corridors around the A* path to define safe flight regions.</li>
+      <li><strong>Dynamics model — triple integrator:</strong> Captures position, velocity, and acceleration constraints for smooth, physically valid trajectories.</li>
+      <li><strong>QP optimizer:</strong> Fits a piecewise-polynomial trajectory within the corridors with fixed time intervals per segment.</li>
+      <li><strong>MIQP optimizer:</strong> Jointly optimises trajectory shape and time allocation across segments — the integer variables encode which convex region each control point belongs to, enabling globally optimal time-minimising paths.</li>
+      <li><strong>Bézier control points:</strong> Guarantee the full trajectory stays inside the safe convex corridor via the convex-hull property.</li>
+      <li><strong>Replanning loop:</strong> Mimics online operation with a limited perception radius, continuously replanning as new obstacles are revealed.</li>
+    </ul>
+
+    <div class="panel-section-title">Why MIQP beats QP</div>
+    <p class="panel-text">
+      In QP, each polynomial segment is assigned a fixed time duration — the planner cannot reallocate
+      time between fast open stretches and tight manoeuvres. MIQP relaxes this by treating segment
+      durations as optimisation variables (encoded as binary integer assignments over a candidate set),
+      letting the solver find the globally time-optimal allocation. The result is measurably faster
+      end-to-end flight times at the cost of higher solve time.
+    </p>
+
+    <div class="panel-section-title">Implementation environment</div>
+    <ul class="panel-list">
+      <li>Gazebo simulation with a quadrotor UAV model</li>
+      <li>ROS for inter-module communication and visualisation in RViz</li>
+      <li>Python / C++ solver interface for MIQP (Gurobi / OSQP backend)</li>
+    </ul>
+
+    <div class="panel-note">
+      <strong>Reference:</strong> Tordesillas J., Lopez B. T., How J. P. — "FASTER: Fast and Safe Trajectory Planner for Flights in Unknown Environments," IEEE Transactions on Robotics, vol. 39, no. 2, pp. 1113–1132, Apr. 2023.
+      <br><br>
+      Developed under the guidance of <strong>Prof. Michael Everett</strong>, Northeastern University.
+    </div>
+  </div>
+
+</div><!-- #detail-panel -->
+
+<script>
+  /* ── Fade-in on scroll ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.fade-in').forEach((k, i) => {
+          setTimeout(() => k.classList.add('visible'), i * 120);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  /* ── Nav active section ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+
+  /* ── Project Detail Panel ── */
+  const overlay = document.getElementById('panel-overlay');
+  const panel   = document.getElementById('detail-panel');
+  const crumb   = document.getElementById('panel-crumb');
+
+  const panelMeta = {
+    dope: { title: 'DOPE — 6D Pose Estimation', contentId: 'panel-dope' },
+    uav:  { title: 'FASTER — UAV Trajectory',   contentId: 'panel-uav'  },
+  };
+
+  let activeVideo = null;
+
+  function openPanel(key) {
+    const meta = panelMeta[key];
+    if (!meta) return;
+
+    // hide all content blocks
+    document.querySelectorAll('#detail-panel .panel-content').forEach(el => {
+      el.style.display = 'none';
+    });
+
+    // show the right one
+    const content = document.getElementById(meta.contentId);
+    content.style.display = 'block';
+
+    // restart video if present
+    activeVideo = content.querySelector('video');
+    if (activeVideo) { activeVideo.currentTime = 0; activeVideo.play(); }
+
+    crumb.textContent = meta.title;
+    panel.scrollTop = 0;
+
+    overlay.classList.add('open');
+    panel.classList.add('open');
+    document.body.classList.add('panel-open');
+  }
+
+  function closePanel() {
+    overlay.classList.remove('open');
+    panel.classList.remove('open');
+    document.body.classList.remove('panel-open');
+    if (activeVideo) { activeVideo.pause(); activeVideo = null; }
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePanel();
+  });
+</script>
+
+</body>
+</html>
